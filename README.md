@@ -251,3 +251,11 @@ Linguistics (NINJAL), https://clrd.ninjal.ac.jp/bccwj/en/freq-list.html
 The French, Spanish, German and Japanese pronunciations, readings, genders, definitions
 and all translations (including every Spanish, German and Japanese explanation) were
 written for this app.
+
+## License
+
+Code by Marc Cohen is licensed under the [Apache License 2.0](LICENSE). If you
+redistribute it or build on it, keep the [NOTICE](NOTICE) file with your copy, as the
+license requires. I'd also appreciate a credit in your README and on any website or app
+you make from it, such as: *Based on [Words](https://github.com/mco-gh/words) by Marc Cohen.*
+Third-party code and data keep their own licenses, as noted above and in `vendor/`.
