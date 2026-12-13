@@ -12,7 +12,7 @@ export const AGAIN = 1, HARD = 2, GOOD = 3, EASY = 4;
 
 export const DEFAULT_SETTINGS = Object.freeze({
   newPerDay: 10,      // new words introduced per daily session
-  maxReviews: 100,    // cap on due reviews per daily session
+  maxReviews: 25,     // cap on due reviews per daily session
   order: 'mixed',     // 'mixed' | 'frequency' (most common first) | 'random'
   pace: 1,            // interval multiplier: <1 = see cards more often, >1 = less often
   study: 'en',        // language being learned (front of the cards)
