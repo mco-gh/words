@@ -157,13 +157,19 @@
       </dl>
 
       <section class="panel" aria-labelledby="h-mastery">
-        <h2 id="h-mastery" data-i18n="stats.mastery">Mastery</h2>
+        <div class="panel-head">
+          <h2 id="h-mastery" data-i18n="stats.mastery">Mastery</h2>
+          <button type="button" class="help-btn" command="show-modal" commandfor="help-mastery" aria-label="How to read Mastery" data-i18n-aria="help.mastery"><span aria-hidden="true">?</span></button>
+        </div>
         <div class="mastery-bar" id="mastery-bar" aria-hidden="true"></div>
         <ul class="legend" id="mastery-legend"></ul>
       </section>
 
       <section class="panel" aria-labelledby="h-forecast">
-        <h2 id="h-forecast" data-i18n="stats.forecast">Reviews due — next 14 days</h2>
+        <div class="panel-head">
+          <h2 id="h-forecast" data-i18n="stats.forecast">Reviews due — next 14 days</h2>
+          <button type="button" class="help-btn" command="show-modal" commandfor="help-forecast" aria-label="How to read Reviews due" data-i18n-aria="help.forecast"><span aria-hidden="true">?</span></button>
+        </div>
         <ol class="forecast" id="forecast"></ol>
       </section>
     </section>
@@ -254,6 +260,56 @@
     </div>
     <form method="dialog" class="dialog-foot">
       <button class="primary-btn" data-i18n="set.close">Done</button>
+    </form>
+  </dialog>
+
+  <!-- How to read the Progress charts -->
+  <dialog id="help-mastery" aria-labelledby="help-mastery-title" closedby="any">
+    <header class="dialog-head">
+      <h2 id="help-mastery-title" data-i18n="help.mastery">How to read Mastery</h2>
+    </header>
+    <div class="dialog-body about">
+      <p data-i18n="help.masteryIntro">The bar is the whole word list, divided by how well you know each word. The longer the green part, the more words you’ve mastered.</p>
+      <dl class="help-key">
+        <div>
+          <dt><span class="dot b-mature"></span><span data-i18n="bucket.mature">Mastered</span></dt>
+          <dd data-i18n="help.mature">You know it well: the gap between reviews has grown to 3 weeks or more.</dd>
+        </div>
+        <div>
+          <dt><span class="dot b-young"></span><span data-i18n="bucket.young">Young</span></dt>
+          <dd data-i18n="help.young">You remembered it, but the memory is still fresh: the gap between reviews is less than 3 weeks.</dd>
+        </div>
+        <div>
+          <dt><span class="dot b-learning"></span><span data-i18n="bucket.learning">Learning</span></dt>
+          <dd data-i18n="help.learning">You rated it Again last time, so it keeps coming back until you remember it.</dd>
+        </div>
+        <div>
+          <dt><span class="dot b-new"></span><span data-i18n="bucket.new">Not seen</span></dt>
+          <dd data-i18n="help.new">You haven’t studied this word yet.</dd>
+        </div>
+      </dl>
+      <p data-i18n="help.masteryMove">Each time you remember a word, its gap gets longer. If you forget it and choose Again, it goes back to Learning, even if it was Mastered.</p>
+    </div>
+    <form method="dialog" class="dialog-foot">
+      <button class="primary-btn" autofocus data-i18n="about.close">Close</button>
+    </form>
+  </dialog>
+
+  <dialog id="help-forecast" aria-labelledby="help-forecast-title" closedby="any">
+    <header class="dialog-head">
+      <h2 id="help-forecast-title" data-i18n="help.forecast">How to read Reviews due</h2>
+    </header>
+    <div class="dialog-body about">
+      <ul>
+        <li data-i18n="help.forecastBars">Each bar is one day, starting with today on the left. The number above it is how many words are due for review that day. No number means none are due.</li>
+        <li data-i18n="help.forecastToday">Today’s bar also includes any overdue words from earlier days. It shrinks as you study.</li>
+        <li data-i18n="help.forecastHeight">Bar heights are relative to your busiest day, so compare the bars with each other and use the numbers for exact counts.</li>
+        <li data-i18n="help.forecastOnce">Each word is counted once, on the day of its next review. Later days fill up as you review and learn new words, so this is a forecast, not a fixed plan.</li>
+        <li data-i18n="help.forecastMax">If more are due than your “Maximum reviews per day” setting allows, the rest wait until the next day.</li>
+      </ul>
+    </div>
+    <form method="dialog" class="dialog-foot">
+      <button class="primary-btn" autofocus data-i18n="about.close">Close</button>
     </form>
   </dialog>
 
