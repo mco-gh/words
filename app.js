@@ -99,7 +99,7 @@ function applyStrings() {
     const [before = '', after = ''] = t(el.dataset.i18nLink).split('{link}');
     el.replaceChildren(before, link, after);
   }
-  for (const [id, key] of [['open-settings', 'nav.settings'], ['open-about', 'nav.about']]) {
+  for (const [id, key] of [['open-settings', 'nav.settings'], ['open-about', 'nav.about'], ['open-source', 'nav.source']]) {
     $(id).setAttribute('aria-label', t(key));
     $(id).title = t(key);
   }
