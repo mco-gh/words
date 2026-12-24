@@ -1,9 +1,26 @@
 const { defineConfig, devices } = require('@playwright/test');
 
-const PORT = Number(process.env.PORT) || 4175; // not 4174, so tests never touch the dev server
+const fs = require('fs');
+const path = require('path');
+
+// Each run gets its own port and results folder, so runs can overlap (two Claude sessions, say).
+// Worker processes load this file again; they inherit the port through the environment.
+process.env.TEST_PORT ??= String(4300 + (process.pid % 700));
+const PORT = Number(process.env.TEST_PORT);
+const RESULTS = path.join(__dirname, 'test-results');
+
+// Clear out results more than a day old, once per run.
+if (!process.env.TEST_WORKER_INDEX && fs.existsSync(RESULTS)) {
+  for (const name of fs.readdirSync(RESULTS)) {
+    const old = path.join(RESULTS, name);
+    const age = Date.now() - (fs.statSync(old, { throwIfNoEntry: false })?.mtimeMs ?? Date.now());
+    if (age > 864e5) fs.rmSync(old, { recursive: true, force: true });
+  }
+}
 
 module.exports = defineConfig({
   testDir: './tests',
+  outputDir: path.join(RESULTS, String(PORT)),
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: 0, // a flaky test should be fixed, not hidden

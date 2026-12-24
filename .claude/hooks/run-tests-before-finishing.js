@@ -27,7 +27,7 @@ function fingerprint() {
   const hash = crypto.createHash('sha256');
   for (const file of [...new Set(files)].filter((f) => f && !IGNORED.test(f)).sort()) {
     const full = path.join(root, file);
-    hash.update(`${file}\0`).update(fs.existsSync(full) ? fs.readFileSync(full) : 'deleted').update('\0');
+    hash.update(`${file}\0`).update(fs.statSync(full, { throwIfNoEntry: false })?.isFile() ? fs.readFileSync(full) : 'not a file').update('\0');
   }
   return hash.digest('hex');
 }
@@ -52,10 +52,8 @@ const save = (state) => {
   fs.writeFileSync(stateFile, JSON.stringify(state));
 };
 
-// Its own port, so it can't collide with a test run in another session.
-const port = 4300 + (process.pid % 700);
 const run = spawnSync('npm', ['test'], {
-  cwd: root, encoding: 'utf8', timeout: 150_000, env: { ...process.env, PORT: String(port), FORCE_COLOR: '0' },
+  cwd: root, encoding: 'utf8', timeout: 150_000, env: { ...process.env, FORCE_COLOR: '0' },
 });
 
 if (run.status === 0) {

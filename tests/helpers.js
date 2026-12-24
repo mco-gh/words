@@ -1,4 +1,5 @@
 // Shared helpers: a fixed clock, seeded progress, and ways to find things as a user would.
+// Changes to this file need the user's approval (see .claude/hooks).
 const { expect } = require('@playwright/test');
 
 const DAY_MS = 864e5;
