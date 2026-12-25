@@ -20,13 +20,13 @@ progress in the browser's localStorage.
 
 The app is published at https://mco.dev/words/. This repo is mounted in
 [mco-gh/mco.dev](https://github.com/mco-gh/mco.dev) (a Hugo site) as a git submodule
-at `static/words`. Hugo copies `static/` to the site unchanged, so **everything in
+at `apps/words`. Hugo copies `apps/` to the site unchanged, so **everything in
 this repo is public** at `https://mco.dev/words/...`, including this README and the
 data-generation sources in `build/`.
 
 ## Run it locally
 
-From a checkout of mco.dev, serve the site's `static/` folder so URLs match production:
+From a checkout of mco.dev, serve the site's `apps/` folder so URLs match production:
 
     python3 -m http.server 4174 --directory static
 
@@ -40,7 +40,7 @@ Before each release, bump `VERSION` in `sw.js` (see Updating). Commit and push
 here (`main`), then update the submodule pointer in mco.dev:
 
     cd mco.dev
-    git submodule update --remote static/words
+    git submodule update --remote apps/words
     git commit -am "Update words"
     git push
 
